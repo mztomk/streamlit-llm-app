@@ -1,15 +1,8 @@
 from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
-from langchain.schema import SystemMessage, HumanMessage, AIMessage
-from langchain.memory import ConversationBufferMemory
-from langchain.chains import ConversationChain
-from langchain.callbacks.streaming_stdout import StreamingStdOutCallbackHandler
-
-
+from langchain.schema import SystemMessage, HumanMessage
 
 load_dotenv()
-
-#OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
 import streamlit as st
 
@@ -30,8 +23,6 @@ st.write("\n")
 input_message = st.text_input(label="質問を入力してください")
 
 st.divider()
-# メモリ機能を ConversationBufferMemory で実装
-memory = ConversationBufferMemory(return_messages=True)
 
 if selected_item == "お金の専門家":
     system_message = SystemMessage(content="あなたはお金の専門家です。ユーザーの質問に対して、分かりやすく丁寧に答えてください。")
